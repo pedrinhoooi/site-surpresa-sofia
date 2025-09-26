@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surpresa para Sofia 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #e6f0ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      max-width: 800px;
+      width: 90%;
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+    }
+    .header {
+      background: #ff6bcb;
+      color: white;
+      padding: 20px;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .gallery {
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+      padding: 10px;
+    }
+    .gallery img {
+      height: 200px;
+      border-radius: 10px;
+      flex: 0 0 auto;
+    }
+    .controls {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      background: linear-gradient(90deg, #7c3aed, #ff6bcb);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+    .message {
+      padding: 20px;
+      font-size: 16px;
+      line-height: 1.5;
+      display: none;
+      white-space: pre-line;
+    }
+    .footer {
+      font-size: 12px;
+      color: #777;
+      padding: 10px;
+    }
+    .confetti i {
+      position: absolute;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      top: -20px;
+      animation: fall 4s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0); }
+      100% { transform: translateY(120vh) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">🎂 Surpresa para Sofia 🎂</div>
+    <div class="gallery">
+      <img src="foto1.jpg" alt="foto">
+      <img src="foto2.jpg" alt="foto">
+      <img src="foto3.jpg" alt="foto">
+      <img src="foto4.jpg" alt="foto">
+    </div>
+
+    <!-- NOVA SEÇÃO DE BOTÕES -->
+    <div class="controls">
+      <button id="revealBtn" class="btn">🎉 Revelar mensagem</button>
+      <button id="musicBtn" class="btn">▶️ Tocar música</button>
+    </div>
+
+    <div id="message" class="message"></div>
+    <div class="footer">💜 FEITO COM CARINHO — do pedrocrumuitobranco</div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    const messageText = `Feliz aniversario sofiaaa, eu não tenho palavras para dizer o quão importante vc é pra mim,
+vc significa mais do que só uma amizade, vc é minha melhor amiga, e não há nada no mundo que seja capaz de mudar isso,
+a sua amizade é algo que me faz feliz e que por muitas vezes foi meu motivo pra continuar vivendo, eu te agradeço por tudo que ja fez por mim mesmo sem saber que fez,
+vc é a garota mais incrivel que eu já tive o prazer de conhecer e eu quero que sempre saiba disso e não deixa nada nem ninguem te dizer o contrário,
+feliz aniversário sofia, que sua vida seja repleta de felicidade, vc merece muito mais do que o mundo,
+eu amo a sua amizade e nada vai mudar isso nunca, eu te agradeço por estar ao meu lado nos piores e melhores momentos da minha vida,
+eu só quero que vc saiba que vc é importante demais para mim, eu quero que vc saiba que eu sempre vou estar aqui para você,
+independente da situação, conta comigo para qualquer coisa, sempre estarei aqui para te apoiar e te acompanhar. <3`;
+
+    const messageBox = document.getElementById("message");
+    const confetti = document.getElementById("confetti");
+    const audio = new Audio("emo-punk-instrumental-crybaby-310382.mp3");
+    audio.loop = true;
+
+    function mkConfetti() {
+      confetti.innerHTML = "";
+      for (let i = 0; i < 50; i++) {
+        const el = document.createElement("i");
+        el.style.left = Math.random() * 100 + "%";
+        el.style.backgroundColor = "hsl(" + Math.floor(Math.random() * 360) + ", 80%, 60%)";
+        el.style.animationDelay = Math.random() * 2 + "s";
+        el.style.width = 6 + Math.random() * 12 + "px";
+        el.style.height = 8 + Math.random() * 10 + "px";
+        confetti.appendChild(el);
+      }
+    }
+
+    function reveal() {
+      messageBox.textContent = messageText;
+      messageBox.style.display = "block";
+      mkConfetti();
+    }
+
+    document.getElementById("revealBtn").addEventListener("click", reveal);
+    document.getElementById("musicBtn").addEventListener("click", () => {
+      audio.play().catch(() => alert("Clique novamente para liberar o áudio."));
+    });
+  </script>
+</body>
+</html>
